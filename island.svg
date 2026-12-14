@@ -1,0 +1,51 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400">
+<defs>
+ <path id="leaf" d="M0 0Q42-96 141-17Q107-26 83-19L72-29L76-17L54-12L41-23L46-10Z"/>
+</defs><style>
+.clouds {display:none}
+#live:target .clouds, #still:target .clouds {display:block}
+#live:target .fronds {animation:sway 3.7s ease-in-out infinite alternate}
+#live:target .clouds {animation:drift 12s ease-in-out infinite alternate}
+#live:target .surf {animation:roll 2.8s ease-in-out infinite alternate}
+#live:target .crab {animation:scuttle 10s ease-in-out infinite}
+@keyframes sway {from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes drift {to{transform:translateX(-52px)}}
+@keyframes roll {to{transform:translate(9px,-7px);opacity:.45}}
+@keyframes scuttle {
+  0%,12%,100%{transform:translate(0,0)}
+  23%,29%{transform:translate(-46px,-3px)}
+  40%,58%{transform:translate(-98px,4px)}
+  65%,72%{transform:translate(-61px,0)}
+  86%{transform:translate(14px,3px)}
+}
+</style>
+<g id="still"><g id="live">
+<g class="clouds" fill="#fffdf3" opacity=".92">
+ <path d="M350 66q-5-18 18-20c2-34 49-39 56-10q26-9 33 10 23 0 23 20Z"/>
+ <path d="M64 87q0-14 17-14 7-27 31-9 22-4 26 23Z"/>
+</g>
+<ellipse cx="250" cy="338" rx="240" ry="40" fill="#fff8db" opacity=".6"/>
+<ellipse cx="250" cy="338" rx="226" ry="33" fill="#39b6ae"/>
+<path d="M35 335Q108 237 235 257Q373 249 465 334Q260 379 35 335" fill="#efad58"/>
+<path d="M35 335Q108 237 235 257Q373 249 465 334Q207 348 35 335" fill="#ffdf94"/>
+<path d="M95 285q-37-63 33-22q-20-69 34-16q31-59 32 21l-99 17" fill="#16877a"/>
+<path d="M265 292Q214 213 212 109L227 105Q245 222 307 295Z" fill="#884831"/>
+<path d="M265 292Q214 213 212 109L221 105Q239 222 286 295Z" fill="#be7143"/>
+<path d="M235 172l-13 5m27 33l-15 5m33 29l-19 7" stroke="#884831" stroke-width="5"/>
+<g transform="translate(220 113)"><g class="fronds">
+<use href="#leaf" transform="rotate(-24)" fill="#16877a"/>
+<use href="#leaf" transform="scale(-1 1) rotate(-17)" fill="#48ae70"/>
+<use href="#leaf" transform="rotate(16) scale(1.25)" fill="#55b960"/>
+<use href="#leaf" transform="scale(-1 1) rotate(22) scale(1.2)" fill="#08776a"/>
+<use href="#leaf" transform="rotate(61) scale(.94)" fill="#06635c"/>
+<use href="#leaf" transform="scale(-1 1) rotate(63) scale(.85)" fill="#82c853"/>
+</g><g fill="#713827"><circle cy="13" cx="-16" r="16"/><circle cx="15" cy="12" r="18"/><circle cy="31" r="16" fill="#a85530"/></g>
+</g>
+<g class="crab"><g fill="#e65438" stroke="#e65438" stroke-width="4">
+<ellipse cx="363" cy="311" rx="18" ry="10"/>
+<path d="M350 311l-15-11m41 11l15-11m-48 22q21-24 40 0m-44-33l-5 9-6-8q-6 20 11 13zm45 0l6 9 6-8q6 20-11 13z" />
+</g>
+<circle cx="357" cy="302" r="4"/><circle cx="369" cy="302" r="4"/>
+</g><path class="surf" d="M38 355q76 19 152 13m147-3q70-2 106-15M93 385h49m136-2h87" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g></g></svg>
+

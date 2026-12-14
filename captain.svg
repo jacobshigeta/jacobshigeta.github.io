@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<clipPath id="rim"><circle cx="60" cy="60" r="57"/></clipPath>
+<g clip-path="url(#rim)" stroke="#103e49" stroke-width="4" stroke-linejoin="round">
+<circle cx="60" cy="60" r="57" fill="#ffac74"/>
+<path d="M14 124Q20 91 60 91T106 124" fill="#fff9df"/>
+<path d="M35 96L60 118 85 96" fill="#188d90"/>
+<rect x="25" y="29" width="70" height="72" rx="34" fill="#ce7849"/>
+<path d="M24 44Q0 26 40 17Q60 4 80 17Q120 26 96 44Z" fill="#fff9df"/>
+<path d="M24 42H96Q60 61 24 42" fill="#103e49"/>
+<path d="M60 22V37M52 31Q60 43 68 31M55 26H65" fill="none" stroke-width="3"/>
+<path d="M31 76Q60 91 89 76Q86 106 60 106T31 76" fill="#fff9df"/>
+<path d="M45 61v4m30-4v4M51 75q9 9 18 0" fill="none" stroke-linecap="round"/>
+</g></svg>
