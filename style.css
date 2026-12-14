@@ -176,6 +176,14 @@ h1 {text-shadow:1px 2px #f6c68a}
 .hero {position:relative;padding-bottom:80px}
 .hero .motion {right:0;bottom:16px}
 .greeting {position:relative;width:84px}
+.welcome {display:flex;align-items:center;gap:58px;flex-wrap:wrap;row-gap:16px}
+.welcome p {flex:1 1 205px;position:relative;margin:0;padding:14px 18px;background:#fffdf3;border:2px solid #60452e;border-radius:20px;font-size:1rem;line-height:1.4}
+.welcome p::before {content:"";position:absolute;background:inherit;width:14px;height:14px;left:-9px;top:45%;border:solid #60452e;border-width:0 0 2px 2px;transform:rotate(45deg)}
+@media(max-width:500px){
+  .welcome {flex-direction:column;align-items:flex-start}
+  .welcome p {flex:auto}
+  .welcome p::before {left:34px;top:-9px;transform:rotate(135deg)}
+}
 .greeting svg {position:absolute;left:86%;bottom:5%;width:45%;transform-origin:50% 94%;animation:wave-hand 3.6s ease-in-out infinite}
 .quiet .greeting svg {animation:none}
 @keyframes wave-hand {

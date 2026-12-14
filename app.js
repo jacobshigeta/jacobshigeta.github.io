@@ -8,6 +8,7 @@ const groups = [
 const assignmentGroup={id:"assignments",label:"Assignments",course:"603",items:assignments};
 const allGroups=[...groups,assignmentGroup];
 const home = () => `<section class="hero"><div>
+<div class="welcome">
 <div class="greeting"><img class="captain" src="captain.svg" alt="The captain">
 <svg viewBox="0 0 58 80" aria-hidden="true">
  <g stroke="#103e49" stroke-width="3" stroke-linejoin="round">
@@ -15,6 +16,8 @@ const home = () => `<section class="hero"><div>
  <path fill="#fff9df" d="M16 52L44 50 49 74Q30 82 12 75Z"/>
  <path d="M16 59L45 57" stroke="#188d90" stroke-width="5"/>
  </g></svg></div>
+<p>Ahoy! Welcome to Jacob Shigeta's Course Map. Come along for the ride and see how close he is to the treasure.</p>
+</div>
 <h1>Charting<br>My Course</h1>
 
 <a class="button" href="#map">To the course map →</a>
@@ -89,16 +92,16 @@ function island(code){
   <span class="nut final"><span>Final Scribe<em>Coming soon</em></span></span>`}</div>
   </div>
 
-    ${is603?"":`<button class="bottle" aria-haspopup="dialog" aria-controls="message">
+    <button class="bottle" aria-haspopup="dialog" aria-controls="message">
       <img src="bottle.svg" alt="">Message in a bottle
-    </button>`}
+    </button>
   </div>
-  ${is603?"":`<dialog id="message" aria-labelledby="message-title">
+  <dialog id="message" aria-labelledby="message-title">
     <small>ICS ${code} · Fall 2026</small>
     <h2 id="message-title">Message in a bottle</h2>
-    <p>Coming soon — a look at the course and what I learned this semester.</p>
+    <p>Coming soon — a look at ${courses[code]} and what I learned this semester.</p>
     <form method="dialog"><button class="button" autofocus>Back to the island</button></form>
-  </dialog>`}</section>`;
+  </dialog></section>`;
 }
 function reader(group){
   return `<article><a href="#${group.course}">← ICS ${group.course} island</a>
