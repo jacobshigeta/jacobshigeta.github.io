@@ -6,7 +6,7 @@ const groups = [
   {id:"workshops", label:"Workshops",course:"601", items:notes.filter(n=>n.title.startsWith("Workshop"))}
 ];
 const assignmentGroup={id:"assignments",label:"Assignments",course:"603",items:assignments};
-const allGroups=[...groups,assignmentGroup];
+const allGroups=[...groups,assignmentGroup,{id:"workshops-603",label:"Workshops",course:"603",items:workshops603}];
 const home = () => `<section class="hero"><div>
 <div class="welcome">
 <div class="greeting"><img class="captain" src="captain.svg" alt="The captain">
@@ -86,10 +86,10 @@ function island(code){
   </svg>
   <div class="harvest">
   ${is603?`<a class="nut assignments" href="#assignments"><span>Assignments</span></a>
-  <span class="nut pending"><span>Workshops<em>Coming soon</em></span></span>
+  <a class="nut" href="#workshops-603"><span>Workshops</span></a>
   <a class="nut final" href="#card-finder"><span>Final Project</span></a>`: `
   ${groups.map(g=>`<a class="nut" href="#${g.id}"><span>${g.label}</span></a>`).join("")}
-  <span class="nut final"><span>Final Scribe<em>Coming soon</em></span></span>`}</div>
+  <a class="nut final" href="ICS601-Reflections-and-Workshops/ICS601 Final Scribe.pdf" target="_blank" rel="noopener"><span>Final Scribe<em>PDF ↗</em></span></a>`}</div>
   </div>
 
     <button class="bottle" aria-haspopup="dialog" aria-controls="message">
@@ -99,7 +99,10 @@ function island(code){
   <dialog id="message" aria-labelledby="message-title">
     <small>ICS ${code} · Fall 2026</small>
     <h2 id="message-title">Message in a bottle</h2>
-    <p>Coming soon — a look at ${courses[code]} and what I learned this semester.</p>
+    <h3>Course Description</h3>
+    <p>${bottleMessages[code].description}</p>
+    <h3>${is603?"My Key Takeaways":"Key Takeaways"}</h3>
+    <ul>${bottleMessages[code].takeaways.map(item=>`<li>${item}</li>`).join("")}</ul>
     <form method="dialog"><button class="button" autofocus>Back to the island</button></form>
   </dialog></section>`;
 }
@@ -119,6 +122,11 @@ const workshopImages={
   ]
 };
 function gallery(note){
+  const viewer=`<dialog class="viewer" aria-label="Enlarged screenshot">
+      <form method="dialog"><button autofocus>Close ×</button></form>
+      <img alt="">
+    </dialog>`;
+  if(note.content) return `<section class="workshop">${note.content}</section>`+viewer;
   const descriptions=note.image?[note.alt]:workshopImages[note.id];
   if(!descriptions) return "";
   const folder=note.image
@@ -127,11 +135,7 @@ function gallery(note){
   const sketch=note.sketch?`<p><a href="${folder}/${note.sketch}" target="_blank" rel="noopener">Open the original chatbot sketch (PDF) ↗</a></p>`:"";
   return sketch+descriptions.map((alt,i)=>`    <button type="button" class="photo" aria-haspopup="dialog" aria-label="Enlarge screenshot ${i+1}. ${alt}">
       <img src="${folder}/${note.image||`image${i?"-"+(i+1):""}.png`}" alt="${alt}">
-    </button>`).join("")+`
-    <dialog class="viewer" aria-label="Enlarged screenshot">
-      <form method="dialog"><button autofocus>Close ×</button></form>
-      <img alt="">
-    </dialog>`;
+    </button>`).join("")+viewer;
 }
 function readNote(n){
   const group=allGroups.find(g=>g.items.includes(n));
@@ -165,7 +169,7 @@ let stoppedByUser=reduced.matches;
 function render(){
   const id=location.hash.slice(1);
   const group=allGroups.find(g=>g.id===id);
-  const note=notes.find(n=>n.id===id)||assignments.find(n=>n.id===id);
+  const note=allGroups.flatMap(g=>g.items).find(n=>n.id===id);
   main.innerHTML=note?readNote(note):group?reader(group):id==="card-finder"?project():Object.hasOwn(courses,id)?island(id):id==="map"?mapView():home();
   const landscape=main.querySelector(".scene > img");
   if(landscape){
